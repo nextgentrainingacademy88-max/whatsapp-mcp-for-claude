@@ -1,0 +1,31 @@
+[project]
+name = "whatsapp-mcp-server"
+version = "0.2.0"
+description = "Local WhatsApp MCP server: read and search your chats, open received files, transcribe voice notes, send messages."
+readme = "../README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "httpx>=0.28.1",
+    "mcp[cli]==2.2.0",
+    "requests>=2.32.3",
+    # reading received files (doc_reader.py)
+    "pypdfium2==4.30.0",
+    "python-docx>=1.1.2",
+    "python-pptx>=1.0.2",
+    "openpyxl>=3.1.5",
+    "pillow>=11.0.0",
+    "lxml>=5.3.0",
+]
+
+[project.optional-dependencies]
+# Voice note and video transcripts (local Whisper, no cloud). Install with: uv sync --extra transcribe
+# faster-whisper 1.1.1 breaks on av 19; 1.2.1 with av 16.1 works.
+transcribe = [
+    "faster-whisper==1.2.1",
+    "av==16.1.0",
+    "ctranslate2>=4.5,<5",
+    "onnxruntime>=1.19",
+    "tokenizers>=0.20",
+    "huggingface_hub>=0.25",
+    "numpy>=1.26",
+]

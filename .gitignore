@@ -1,0 +1,27 @@
+# WhatsApp session, messages and downloaded media (private!)
+whatsapp-bridge/store/
+store/
+*.db
+*.db-shm
+*.db-wal
+
+# builds and environments
+*.exe
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# secrets and local settings
+.env
+*.env
+claude_desktop_config.json
+
+# speech model cache (downloaded on first transcript)
+whisper-models/
+*.bin
+
+# logs and scratch
+whatsapp.log
+*.log
+_build_notes.md
